@@ -1,0 +1,29 @@
+[project]
+name = "empresaconstrucao"
+version = "0.1.0"
+description = "API de consultas para o sistema de estoque do Trabalho 2"
+readme = "README.md"
+authors = [
+    { name = "Jordan Pinheiro Mesquita", email = "jordanpinheiro@alu.ufc.br" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.2",
+    "psycopg[binary,pool]>=3.3.9",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "uvicorn[standard]>=0.34.0",
+]
+
+[project.scripts]
+empresaconstrucao = "empresaconstrucao:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]

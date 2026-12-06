@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: ${PGUSER:-admin}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-adminpassword}
+    ports:
+      - "${PGPORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: ${PGDATABASE:-mydatabase}
+      PGUSER: ${PGUSER:-admin}
+      PGPASSWORD: ${PGPASSWORD:-adminpassword}
+      PGCONNECT_TIMEOUT: ${PGCONNECT_TIMEOUT:-5}
+      POOL_MAX: ${POOL_MAX:-10}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
