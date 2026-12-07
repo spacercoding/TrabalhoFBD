@@ -70,7 +70,7 @@ Sem argumentos, o comando inicia a API. Para executar uma consulta diretamente
 no terminal, use `consulta` e o nome da busca:
 
 ```bash
-uv run empresaconstrucao consulta produtos-proximos-vencimento
+uv run empresaconstrucao consulta estoque-valorizado-por-categoria
 uv run empresaconstrucao consulta historico-movimentacoes --codigo 1
 uv run empresaconstrucao consulta fornecedores-por-categoria --categoria Alimentos
 uv run empresaconstrucao consulta estoque-abaixo-minimo --pagina 2

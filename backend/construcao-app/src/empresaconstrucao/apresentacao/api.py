@@ -46,14 +46,14 @@ def health(conn: Annotated[Connection, Depends(obter_conexao)]) -> dict[str, str
     return {"status": "ok"}
 
 
-@app.get("/consultas/produtos-proximos-vencimento")
-def produtos_proximos_vencimento(
+@app.get("/consultas/estoque-valorizado-por-categoria")
+def estoque_valorizado_por_categoria(
     conn: Annotated[Connection, Depends(obter_conexao)],
     pagina: Annotated[int, Query(gt=0)] = 1,
 ) -> list[dict[str, object]]:
     if pagina == 1:
-        return servico.produtos_proximos_vencimento(conn)
-    return servico.produtos_proximos_vencimento(conn, pagina)
+        return servico.estoque_valorizado_por_categoria(conn)
+    return servico.estoque_valorizado_por_categoria(conn, pagina)
 
 
 @app.get("/consultas/historico-movimentacoes")
@@ -108,24 +108,26 @@ def produtos_acima_preco_medio(
     return servico.produtos_acima_preco_medio(conn, pagina)
 
 
-@app.get("/consultas/perdas-por-funcionario")
-def perdas_por_funcionario(
+@app.get("/consultas/perdas-de-materiais")
+def perdas_de_materiais(
     conn: Annotated[Connection, Depends(obter_conexao)],
     pagina: Annotated[int, Query(gt=0)] = 1,
 ) -> list[dict[str, object]]:
     if pagina == 1:
-        return servico.perdas_por_funcionario(conn)
-    return servico.perdas_por_funcionario(conn, pagina)
+        return servico.perdas_de_materiais(conn)
+    return servico.perdas_de_materiais(conn, pagina)
 
 
-@app.get("/consultas/funcionarios-escalados-sabado")
-def funcionarios_escalados_sabado(
+@app.get("/consultas/movimentacoes-de-materiais-por-funcionario-sabado")
+def movimentacoes_de_materiais_por_funcionario_sabado(
     conn: Annotated[Connection, Depends(obter_conexao)],
     pagina: Annotated[int, Query(gt=0)] = 1,
 ) -> list[dict[str, object]]:
     if pagina == 1:
-        return servico.funcionarios_escalados_sabado(conn)
-    return servico.funcionarios_escalados_sabado(conn, pagina)
+        return servico.movimentacoes_de_materiais_por_funcionario_sabado(conn)
+    return servico.movimentacoes_de_materiais_por_funcionario_sabado(
+        conn, pagina
+    )
 
 
 @app.get("/consultas/painel-geral-estoque")

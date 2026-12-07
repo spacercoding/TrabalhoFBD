@@ -18,14 +18,14 @@ from empresaconstrucao.sql import carregar_script_banco
 
 def test_arquivos_sql_das_dez_consultas_estao_disponiveis() -> None:
     nomes = (
-        "produtos_proximos_vencimento",
+        "estoque_valorizado_por_categoria",
         "historico_movimentacoes",
         "estoque_abaixo_minimo",
         "fornecedores_por_categoria",
         "total_entregas_por_fornecedor",
         "produtos_acima_preco_medio",
-        "perdas_por_funcionario",
-        "funcionarios_escalados_sabado",
+        "perdas_de_materiais",
+        "movimentacoes_de_materiais_por_funcionario_sabado",
         "painel_geral_estoque",
         "auditoria_movimentacoes",
     )

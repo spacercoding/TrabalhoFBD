@@ -98,7 +98,7 @@ Também é possível executar as buscas diretamente no terminal, sem informar
 URL ou host na chamada. Configure a conexão no ambiente ou em `.env` e use:
 
 ```bash
-uv run --project construcao-app empresaconstrucao consulta produtos-proximos-vencimento
+uv run --project construcao-app empresaconstrucao consulta estoque-valorizado-por-categoria
 uv run --project construcao-app empresaconstrucao consulta historico-movimentacoes --codigo 1
 uv run --project construcao-app empresaconstrucao consulta fornecedores-por-categoria --categoria Alimentos
 uv run --project construcao-app empresaconstrucao consulta estoque-abaixo-minimo --pagina 2

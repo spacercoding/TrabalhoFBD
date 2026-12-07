@@ -3,14 +3,14 @@ from psycopg import Connection
 from empresaconstrucao.repositorio import consulta as repositorio
 
 
-def produtos_proximos_vencimento(
+def estoque_valorizado_por_categoria(
     conn: Connection,
     pagina: int = 1,
 ) -> list[dict[str, object]]:
     if pagina == 1:
-        return repositorio.executar_consulta(conn, "produtos_proximos_vencimento")
+        return repositorio.executar_consulta(conn, "estoque_valorizado_por_categoria")
     return repositorio.executar_consulta(
-        conn, "produtos_proximos_vencimento", (), pagina
+        conn, "estoque_valorizado_por_categoria", (), pagina
     )
 
 
@@ -85,18 +85,18 @@ def produtos_acima_preco_medio(
         conn, "produtos_acima_preco_medio", (), pagina
     )
 
-def perdas_por_funcionario(
+def perdas_de_materiais(
     conn: Connection,
     pagina: int = 1,
 ) -> list[dict[str, object]]:
     if pagina == 1:
-        return repositorio.executar_consulta(conn, "perdas_por_funcionario")
+        return repositorio.executar_consulta(conn, "perdas_de_materiais")
     return repositorio.executar_consulta(
-        conn, "perdas_por_funcionario", (), pagina
+        conn, "perdas_de_materiais", (), pagina
     )
 
 
-def funcionarios_escalados_sabado(
+def movimentacoes_de_materiais_por_funcionario_sabado(
     conn: Connection,
     pagina: int = 1,
 ) -> list[dict[str, object]]:
@@ -104,11 +104,13 @@ def funcionarios_escalados_sabado(
     if pagina == 1:
         return repositorio.executar_consulta(
             conn,
-            "funcionarios_escalados_sabado",
+            "movimentacoes_de_materiais_por_funcionario_sabado",
             parametros,
         )
     return repositorio.executar_consulta(
-        conn, "funcionarios_escalados_sabado", parametros, pagina
+        conn, "movimentacoes_de_materiais_por_funcionario_sabado",
+        parametros,
+        pagina,
     )
 
 def painel_geral_estoque(

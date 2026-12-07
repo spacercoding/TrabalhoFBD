@@ -102,14 +102,14 @@ def criar_parser() -> argparse.ArgumentParser:
     consultas = consulta.add_subparsers(dest="nome_consulta", required=True)
 
     nomes = (
-        "produtos-proximos-vencimento",
+        "estoque-valorizado-por-categoria",
         "historico-movimentacoes",
         "estoque-abaixo-minimo",
         "fornecedores-por-categoria",
         "total-entregas-por-fornecedor",
         "produtos-acima-preco-medio",
-        "perdas-por-funcionario",
-        "funcionarios-escalados-sabado",
+        "perdas-de-materiais",
+        "movimentacoes-de-materiais-por-funcionario-sabado",
         "painel-geral-estoque",
         "auditoria-movimentacoes",
     )
@@ -135,8 +135,8 @@ def _executar_consulta(args: argparse.Namespace) -> None:
         pool.connection() as conn,
     ):
         match args.nome_consulta:
-            case "produtos-proximos-vencimento":
-                resultado = servico.produtos_proximos_vencimento(
+            case "estoque-valorizado-por-categoria":
+                resultado = servico.estoque_valorizado_por_categoria(
                     conn, args.pagina
                 )
             case "historico-movimentacoes":
@@ -159,10 +159,10 @@ def _executar_consulta(args: argparse.Namespace) -> None:
                 resultado = servico.produtos_acima_preco_medio(
                     conn, args.pagina
                 )
-            case "perdas-por-funcionario":
-                resultado = servico.perdas_por_funcionario(conn, args.pagina)
-            case "funcionarios-escalados-sabado":
-                resultado = servico.funcionarios_escalados_sabado(
+            case "perdas-de-materiais":
+                resultado = servico.perdas_de_materiais(conn, args.pagina)
+            case "movimentacoes-de-materiais-por-funcionario-sabado":
+                resultado = servico.movimentacoes_de_materiais_por_funcionario_sabado(
                     conn, args.pagina
                 )
             case "painel-geral-estoque":

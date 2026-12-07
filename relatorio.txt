@@ -1,0 +1,5 @@
+Relatório do terceiro trabalho de FBD:
+
+Gustavo: correção trabalho 2;
+Jordan: esqueleto do backend, docker e comandos de iniialização;
+Ismael: Consultas;
