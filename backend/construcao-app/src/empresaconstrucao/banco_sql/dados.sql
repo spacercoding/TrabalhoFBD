@@ -1,37 +1,37 @@
 INSERT INTO categoria (id_categoria, nome_cat) VALUES
-(1, 'Alimentos'),
-(2, 'Bebidas'),
-(3, 'Limpeza'),
-(4, 'Higiene Pessoal'),
-(5, 'Padaria'),
-(6, 'Hortifruti'),
-(7, 'Frios e Laticínios'),
-(8, 'Açougue'),
-(9, 'Utilidades'),
-(10, 'Bomboniere');
+(1, 'Cimentos e Argamassas'),
+(2, 'Tintas e Vernizes'),
+(3, 'Materiais Hidráulicos'),
+(4, 'Materiais Elétricos'),
+(5, 'Ferragens'),
+(6, 'Madeiras'),
+(7, 'Pisos e Revestimentos'),
+(8, 'Ferramentas'),
+(9, 'Telhas e Coberturas'),
+(10, 'Segurança de Obra');
 
 INSERT INTO fornecedor (cnpj, razao_social) VALUES
-('11111111000111', 'Distribuidora Alimentos do Brasil S.A.'),
-('22222222000122', 'Companhia de Bebidas do Nordeste Ltda'),
-('33333333000133', 'Produtos de Limpeza LimpMax Indústria e Comércio'),
-('44444444000144', 'Higiene Total Distribuidora de Cosméticos Ltda'),
-('55555555000155', 'Moinho e Padaria Central Insumos S.A.'),
-('66666666000166', 'Hortifruti Fazenda Verde Vida Ltda'),
-('77777777000177', 'Laticínios Serra Branca Cooperativa'),
-('88888888000188', 'Frigorífico Boi Gordo Carnes Selecionadas S.A.'),
-('99999999000199', 'Utilidades Domésticas Lar Doce Lar Ltda'),
-('00000000000100', 'Doces e Confeitaria Doce Mel Distribuidora');
+('11111111000111', 'Cimentos ConstruMaster S.A.'),
+('22222222000122', 'Tintas e Revestimentos Nordeste Ltda'),
+('33333333000133', 'HidroConex Hidráulica e Sanitários S.A.'),
+('44444444000144', 'Elétrica Forte Distribuição Ltda'),
+('55555555000155', 'Ferragens Central da Obra S.A.'),
+('66666666000166', 'Madeiras e Compensados Verde Vida Ltda'),
+('77777777000177', 'Pisos Cerâmica Serra Ltda'),
+('88888888000188', 'Ferramentas Pro Construção S.A.'),
+('99999999000199', 'Coberturas Impertec Telhas Ltda'),
+('00000000000100', 'Segurança Total para Construção Ltda');
 
 INSERT INTO funcionario (cpf, nome, cargo, escala, cpf_gerente) VALUES
 ('11111111111', 'Ana Paula Silva', 'Gerente Geral', '5x2 (Seg a Sex)', NULL),
-('22222222222', 'Bruno Carvalho Souza', 'Operador de Caixa', '6x1 (com Sábados)', '11111111111'),
-('33333333333', 'Carlos Eduardo Oliveira', 'Estoquista Chefe', '5x2 (Seg a Sex)', '11111111111'),
-('44444444444', 'Daniela Lima Ferreira', 'Repositora de Estoque', '6x1 (com Sábados)', '11111111111'),
+('22222222222', 'Bruno Carvalho Souza', 'Vendedor de Balcão', '6x1 (com Sábados)', '11111111111'),
+('33333333333', 'Carlos Eduardo Oliveira', 'Almoxarife Chefe', '5x2 (Seg a Sex)', '11111111111'),
+('44444444444', 'Daniela Lima Ferreira', 'Repositor de Materiais', '6x1 (com Sábados)', '11111111111'),
 ('55555555555', 'Eduardo Martins Santos', 'Atendente Comercial', '6x1 (com Sábados)', '11111111111'),
-('66666666666', 'Fernanda Costa Ribeiro', 'Açougueira Especialista', '6x1 (com Sábados)', '11111111111'),
-('77777777777', 'Gabriel Rocha Mendes', 'Padeiro Líder', '5x2 (Seg a Sex)', '11111111111'),
+('66666666666', 'Fernanda Costa Ribeiro', 'Especialista em Tintas', '6x1 (com Sábados)', '11111111111'),
+('77777777777', 'Gabriel Rocha Mendes', 'Encarregado de Materiais', '5x2 (Seg a Sex)', '11111111111'),
 ('88888888888', 'Helena Beatriz Martins', 'Operadora de Caixa', 'Plantão Final de Semana (Sábado/Domingo)', '11111111111'),
-('99999999999', 'Igor Nascimento Alves', 'Auxiliar de Limpeza', '5x2 (Seg a Sex)', '11111111111'),
+('99999999999', 'Igor Nascimento Alves', 'Auxiliar de Depósito', '5x2 (Seg a Sex)', '11111111111'),
 ('00000000000', 'Juliana Cristina Ribeiro', 'Fiscal de Prevenção e Perdas', '6x1 (com Sábados)', '11111111111');
 
 INSERT INTO telefone_fornecedor (cnpj_fornecedor, numero) VALUES
@@ -61,16 +61,16 @@ INSERT INTO telefone_funcionario (cpf_funcionario, numero) VALUES
 ('00000000000', '85999990000');
 
 INSERT INTO produto (codigo, id_categoria, nome, estoque_minimo, preco) VALUES
-(1, 1, 'Arroz Parboilizado 5kg', 20, 25.50),
-(2, 1, 'Feijão Carioca 1kg', 15, 8.90),
-(3, 2, 'Refrigerante Guaraná 2L', 30, 9.50),
-(4, 3, 'Sabão em Pó Concentrado 1kg', 12, 14.00),
-(5, 4, 'Shampoo Anticaspa 400ml', 10, 18.90),
-(6, 5, 'Pão Francês Tradicional kg', 10, 12.00),
-(7, 6, 'Tomate Italiano kg', 15, 7.50),
-(8, 7, 'Queijo Prato Fatiado kg', 10, 45.00),
-(9, 8, 'Carne Bovina Alcatra kg', 12, 39.90),
-(10, 10, 'Chocolate Barra Meio Amargo 90g', 25, 6.50);
+(1, 1, 'Cimento Portland CP II 50kg', 20, 39.90),
+(2, 1, 'Argamassa AC-II 20kg', 15, 28.50),
+(3, 2, 'Tinta Acrílica Branca 18L', 30, 189.90),
+(4, 3, 'Tubo PVC para Esgoto 100mm', 12, 74.90),
+(5, 4, 'Cabo Elétrico 2,5mm 100m', 10, 329.90),
+(6, 5, 'Parafuso Sextavado com Porca', 10, 12.50),
+(7, 6, 'Madeira Pinus Serrada m³', 15, 750.00),
+(8, 7, 'Porcelanato Polido 60x60cm', 10, 58.90),
+(9, 8, 'Martelete Perfurador 800W', 12, 499.90),
+(10, 10, 'Capacete de Segurança com Carneira', 25, 32.90);
 
 INSERT INTO lote (num_lote, codigo_produto, data_validade, qtd) VALUES
 (101, 1, (CURRENT_DATE + INTERVAL '300 days')::DATE, 100),
@@ -126,17 +126,17 @@ INSERT INTO entrada (id_mov, cnpj, nota_fiscal) VALUES
 (11, '00000000000100', 9001);
 
 INSERT INTO saida (id_mov, motivo_baixa) VALUES
-(12, 'Venda ao consumidor'),
-(13, 'Venda ao consumidor'),
-(14, 'Venda ao consumidor'),
-(15, 'Venda ao consumidor'),
-(16, 'Venda ao consumidor'),
-(17, 'Venda ao consumidor'),
-(18, 'Produto vencido / Perda'),
+(12, 'Venda ao cliente'),
+(13, 'Venda ao cliente'),
+(14, 'Venda ao cliente'),
+(15, 'Venda ao cliente'),
+(16, 'Venda ao cliente'),
+(17, 'Venda ao cliente'),
+(18, 'Lote danificado / Perda'),
 (19, 'Avaria no transporte / Quebra'),
-(20, 'Venda ao consumidor'),
-(21, 'Venda ao consumidor'),
-(22, 'Produto impróprio para consumo / Perda');
+(20, 'Venda ao cliente'),
+(21, 'Venda ao cliente'),
+(22, 'Material impróprio para uso / Perda');
 
 UPDATE funcionario 
 SET cargo = 'Subgerente de Loja', escala = '5x2 (Seg a Sex)' 
