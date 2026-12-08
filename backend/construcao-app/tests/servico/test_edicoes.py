@@ -46,12 +46,38 @@ def test_valor_invalido_informa_restricao_do_esquema() -> None:
     assert "produto_estoque_minimo_check" in mensagem
 
 
-def test_rejeita_chave_primaria_e_cargo_invalido() -> None:
+def test_rejeita_chave_primaria_e_aceita_cargo_personalizado() -> None:
     with pytest.raises(CampoNaoEditavel):
         preparar_edicao("produto", "12", "codigo", "99")
 
+    edicao = preparar_edicao(
+        "funcionario",
+        "12345678901",
+        "cargo",
+        "Técnico de Segurança do Trabalho",
+    )
+
+    assert edicao.valor == "Técnico de Segurança do Trabalho"
+
+
+def test_adicao_de_funcionario_aceita_cargo_personalizado() -> None:
+    adicao = preparar_adicao(
+        "funcionario",
+        {
+            "cpf": "12345678901",
+            "nome": "Ana Souza",
+            "cargo": "Mestre de Obras",
+            "escala": "5x2",
+        },
+    )
+
+    indice_cargo = adicao.campos.index("cargo")
+    assert adicao.valores[indice_cargo] == "Mestre de Obras"
+
+
+def test_cargo_nao_pode_ser_vazio() -> None:
     with pytest.raises(ValidationError):
-        preparar_edicao("funcionario", "12345678901", "cargo", "Cargo inválido")
+        preparar_edicao("funcionario", "12345678901", "cargo", "   ")
 
 
 def test_validacao_da_tabela_de_exibicao() -> None:

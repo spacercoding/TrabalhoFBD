@@ -43,19 +43,6 @@ Cnpj = Annotated[
     StringConstraints(strip_whitespace=True, min_length=1, max_length=14),
 ]
 Cpf = Annotated[str, StringConstraints(pattern=r"^\d{11}$")]
-Cargo = Literal[
-    "Gerente Geral",
-    "Subgerente de Loja",
-    "Operador de Caixa",
-    "Estoquista Chefe",
-    "Repositora de Estoque",
-    "Atendente Comercial",
-    "Açougueira Especialista",
-    "Padeiro Líder",
-    "Operadora de Caixa",
-    "Auxiliar de Limpeza",
-    "Fiscal de Prevenção e Perdas",
-]
 
 
 class ComandoExibir(BaseModel):
@@ -116,10 +103,6 @@ class ValorCpf(BaseModel):
 
 class ValorCpfOpcional(BaseModel):
     valor: Cpf | None
-
-
-class ValorCargo(BaseModel):
-    valor: Cargo
 
 
 @dataclass(frozen=True)
@@ -203,7 +186,7 @@ TABELAS_EDITAVEIS: dict[str, EspecificacaoTabela] = {
         validador_chave=TypeAdapter(Cpf),
         campos={
             "nome": ValorTexto,
-            "cargo": ValorCargo,
+            "cargo": ValorTexto,
             "escala": ValorTexto,
             "cpf_gerente": ValorCpfOpcional,
         },
@@ -221,7 +204,7 @@ TABELAS_ADICAO: dict[str, dict[str, type[BaseModel]]] = {
     "funcionario": {
         "cpf": ValorCpf,
         "nome": ValorTexto,
-        "cargo": ValorCargo,
+        "cargo": ValorTexto,
         "escala": ValorTexto,
         "cpf_gerente": ValorCpfOpcional,
     },
@@ -270,7 +253,6 @@ def mensagem_validacao(
             "greater_than_equal",
         ): "produto_estoque_minimo_check",
         ("produto", "preco", "greater_than_equal"): "produto_preco_check",
-        ("funcionario", "cargo", "literal_error"): "funcionario_cargo_check",
     }
     erros = erro.errors()
     restricao = next(

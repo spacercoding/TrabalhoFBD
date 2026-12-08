@@ -96,21 +96,17 @@ def perdas_de_materiais(
     )
 
 
-def movimentacoes_de_materiais_por_funcionario_sabado(
+def retiradas_de_materiais_por_responsavel(
     conn: Connection,
     pagina: int = 1,
 ) -> list[dict[str, object]]:
-    parametros = ("%Sábado%",)
     if pagina == 1:
         return repositorio.executar_consulta(
             conn,
-            "movimentacoes_de_materiais_por_funcionario_sabado",
-            parametros,
+            "retiradas_materiais_por_responsavel",
         )
     return repositorio.executar_consulta(
-        conn, "movimentacoes_de_materiais_por_funcionario_sabado",
-        parametros,
-        pagina,
+        conn, "retiradas_materiais_por_responsavel", (), pagina
     )
 
 def painel_geral_estoque(

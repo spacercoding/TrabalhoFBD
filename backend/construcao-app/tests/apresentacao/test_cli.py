@@ -24,12 +24,44 @@ def test_consulta_sem_filtros_nao_pede_parametros() -> None:
     assert args.nome_consulta == "estoque-abaixo-minimo"
 
 
-def test_consulta_fornecedores_pede_categoria() -> None:
-    args = criar_parser().parse_args(
-        ["consulta", "fornecedores-por-categoria", "--categoria", "Alimentos"]
+def test_consulta_de_retiradas_aceita_nome_novo_e_alias_antigo() -> None:
+    parser = criar_parser()
+    atual = parser.parse_args(
+        ["consulta", "retiradas-de-materiais-por-responsavel"]
+    )
+    legado = parser.parse_args(
+        ["consulta", "movimentacoes-de-materiais-por-funcionario-sabado"]
     )
 
-    assert args.categoria == "Alimentos"
+    assert atual.nome_consulta == "retiradas-de-materiais-por-responsavel"
+    assert legado.nome_consulta == "movimentacoes-de-materiais-por-funcionario-sabado"
+
+
+def test_parser_aceita_nomes_de_consulta_de_construcao() -> None:
+    parser = criar_parser()
+
+    for nome in (
+        "custo-de-materiais-por-categoria",
+        "materiais-para-reposicao",
+        "materiais-acima-da-media-de-custo",
+        "painel-de-abastecimento-de-materiais",
+        "auditoria-de-movimentacoes-de-materiais",
+    ):
+        args = parser.parse_args(["consulta", nome])
+        assert args.nome_consulta == nome
+
+
+def test_consulta_fornecedores_pede_categoria() -> None:
+    args = criar_parser().parse_args(
+        [
+            "consulta",
+            "fornecedores-por-categoria",
+            "--categoria",
+            "Materiais Hidráulicos",
+        ]
+    )
+
+    assert args.categoria == "Materiais Hidráulicos"
 
 
 def test_comandos_de_criacao_e_povoamento() -> None:

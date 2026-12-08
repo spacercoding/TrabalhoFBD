@@ -102,15 +102,21 @@ def criar_parser() -> argparse.ArgumentParser:
     consultas = consulta.add_subparsers(dest="nome_consulta", required=True)
 
     nomes = (
+        "custo-de-materiais-por-categoria",
         "estoque-valorizado-por-categoria",
         "historico-movimentacoes",
+        "materiais-para-reposicao",
         "estoque-abaixo-minimo",
         "fornecedores-por-categoria",
         "total-entregas-por-fornecedor",
+        "materiais-acima-da-media-de-custo",
         "produtos-acima-preco-medio",
         "perdas-de-materiais",
+        "retiradas-de-materiais-por-responsavel",
         "movimentacoes-de-materiais-por-funcionario-sabado",
+        "painel-de-abastecimento-de-materiais",
         "painel-geral-estoque",
+        "auditoria-de-movimentacoes-de-materiais",
         "auditoria-movimentacoes",
     )
     for nome in nomes:
@@ -135,7 +141,7 @@ def _executar_consulta(args: argparse.Namespace) -> None:
         pool.connection() as conn,
     ):
         match args.nome_consulta:
-            case "estoque-valorizado-por-categoria":
+            case "custo-de-materiais-por-categoria" | "estoque-valorizado-por-categoria":
                 resultado = servico.estoque_valorizado_por_categoria(
                     conn, args.pagina
                 )
@@ -143,7 +149,7 @@ def _executar_consulta(args: argparse.Namespace) -> None:
                 resultado = servico.historico_movimentacoes(
                     conn, args.codigo, args.pagina
                 )
-            case "estoque-abaixo-minimo":
+            case "materiais-para-reposicao" | "estoque-abaixo-minimo":
                 resultado = servico.estoque_abaixo_minimo(conn, args.pagina)
             case "fornecedores-por-categoria":
                 resultado = servico.fornecedores_por_categoria(
@@ -155,19 +161,25 @@ def _executar_consulta(args: argparse.Namespace) -> None:
                 resultado = servico.total_entregas_por_fornecedor(
                     conn, args.pagina
                 )
-            case "produtos-acima-preco-medio":
+            case "materiais-acima-da-media-de-custo" | "produtos-acima-preco-medio":
                 resultado = servico.produtos_acima_preco_medio(
                     conn, args.pagina
                 )
             case "perdas-de-materiais":
                 resultado = servico.perdas_de_materiais(conn, args.pagina)
-            case "movimentacoes-de-materiais-por-funcionario-sabado":
-                resultado = servico.movimentacoes_de_materiais_por_funcionario_sabado(
+            case (
+                "retiradas-de-materiais-por-responsavel"
+                | "movimentacoes-de-materiais-por-funcionario-sabado"
+            ):
+                resultado = servico.retiradas_de_materiais_por_responsavel(
                     conn, args.pagina
                 )
-            case "painel-geral-estoque":
+            case "painel-de-abastecimento-de-materiais" | "painel-geral-estoque":
                 resultado = servico.painel_geral_estoque(conn, args.pagina)
-            case "auditoria-movimentacoes":
+            case (
+                "auditoria-de-movimentacoes-de-materiais"
+                | "auditoria-movimentacoes"
+            ):
                 resultado = servico.auditoria_movimentacoes(
                     conn, args.pagina
                 )

@@ -25,13 +25,37 @@ def test_arquivos_sql_das_dez_consultas_estao_disponiveis() -> None:
         "total_entregas_por_fornecedor",
         "produtos_acima_preco_medio",
         "perdas_de_materiais",
-        "movimentacoes_de_materiais_por_funcionario_sabado",
+        "retiradas_materiais_por_responsavel",
         "painel_geral_estoque",
         "auditoria_movimentacoes",
     )
 
     for nome in nomes:
         assert carregar_consulta(nome).lstrip().startswith("SELECT")
+
+
+def test_consultas_focam_custos_retiradas_e_reposicao_de_materiais() -> None:
+    comparacao_custos = carregar_consulta("produtos_acima_preco_medio")
+    painel = carregar_consulta("painel_geral_estoque")
+    retiradas = carregar_consulta("retiradas_materiais_por_responsavel")
+
+    assert "PARTITION BY p.id_categoria" in comparacao_custos
+    assert "quantidade_recomendada_para_reposicao" in painel
+    assert "validade" not in painel.lower()
+    assert "FROM saida s" in retiradas
+    assert "%s" not in retiradas
+
+
+def test_consulta_de_perdas_escapa_percentuais_para_psycopg(fake_connection) -> None:
+    executar_consulta(
+        fake_connection,  # type: ignore[arg-type]
+        "perdas_de_materiais",
+    )
+
+    consulta = fake_connection.cursor_instance.sql
+    assert isinstance(consulta, str)
+    assert "ILIKE '%%perda%%'" in consulta
+    assert "ILIKE '%%impróprio%%'" in consulta
 
 
 def test_repositorio_executa_sql_com_parametros_vinculados(fake_connection) -> None:
@@ -52,8 +76,26 @@ def test_scripts_de_esquema_e_dados_estao_disponiveis() -> None:
 
     assert "CREATE TABLE categoria" in esquema
     assert "DROP TABLE IF EXISTS" in esquema
+    assert "cargo VARCHAR(255) NOT NULL," in esquema
+    assert "cargo IN (" not in esquema
     assert "INSERT INTO categoria" in dados
     assert "FROM vw_auditoria_movimentacoes" not in dados
+
+
+def test_remocoes_de_funcionario_lote_e_produto_cascateiam_movimentacoes() -> None:
+    esquema = carregar_script_banco("esquema")
+
+    assert (
+        "CONSTRAINT fk_mov_funcionario FOREIGN KEY (cpf) \n"
+        "        REFERENCES funcionario(cpf) ON DELETE CASCADE"
+        in esquema
+    )
+    assert (
+        "CONSTRAINT fk_mov_lote FOREIGN KEY (num_lote, codigo_produto) \n"
+        "        REFERENCES lote(num_lote, codigo_produto) ON DELETE CASCADE"
+        in esquema
+    )
+    assert "REFERENCES produto(codigo) ON DELETE CASCADE" in esquema
 
 
 def test_exibir_usa_identificadores_da_whitelist(fake_connection) -> None:

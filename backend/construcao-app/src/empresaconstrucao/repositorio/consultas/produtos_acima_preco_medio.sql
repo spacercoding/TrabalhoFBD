@@ -1,14 +1,27 @@
-SELECT p.codigo,
-       p.nome AS produto,
-       c.nome_cat AS categoria,
-       p.preco,
-       (SELECT ROUND(AVG(preco), 2) FROM produto) AS preco_medio_mercado,
-       SUM(l.qtd) AS estoque_disponivel,
-       ROUND(SUM(l.qtd) * p.preco, 2) AS valor_financeiro_em_estoque
-FROM produto p
-INNER JOIN categoria c ON p.id_categoria = c.id_categoria
-INNER JOIN lote l ON p.codigo = l.codigo_produto
-WHERE p.preco > (SELECT AVG(preco) FROM produto)
-GROUP BY p.codigo, p.nome, c.nome_cat, p.preco
-HAVING SUM(l.qtd) > 0
-ORDER BY p.preco DESC
+SELECT materiais.codigo AS codigo_material,
+       materiais.nome AS material,
+       materiais.categoria_de_materiais,
+       materiais.preco AS custo_unitario,
+       ROUND(materiais.preco_medio_categoria, 2)
+           AS custo_unitario_medio_da_categoria,
+       ROUND(materiais.preco - materiais.preco_medio_categoria, 2)
+           AS diferenca_para_media_da_categoria,
+       ROUND(
+           (materiais.preco / NULLIF(materiais.preco_medio_categoria, 0) - 1)
+               * 100,
+           2
+       ) AS percentual_acima_da_media
+FROM (
+    SELECT p.codigo,
+           p.nome,
+           c.nome_cat AS categoria_de_materiais,
+           p.preco,
+           AVG(p.preco) OVER (PARTITION BY p.id_categoria)
+               AS preco_medio_categoria
+    FROM produto p
+    INNER JOIN categoria c ON p.id_categoria = c.id_categoria
+) AS materiais
+WHERE materiais.preco > materiais.preco_medio_categoria
+ORDER BY diferenca_para_media_da_categoria DESC,
+         materiais.categoria_de_materiais,
+         materiais.nome

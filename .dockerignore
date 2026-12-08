@@ -1,0 +1,24 @@
+# Git metadata
+.git/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Python environments, bytecode, and caches
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.ruff_cache/
+**/.mypy_cache/
+
+# Unneeded test sources in the image build context
+backend/construcao-app/tests/
+
+# Build artifacts
+**/*.egg-info/
+**/build/
+**/dist/

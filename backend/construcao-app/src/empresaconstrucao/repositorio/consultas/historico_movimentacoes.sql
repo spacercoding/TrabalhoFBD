@@ -1,17 +1,20 @@
 SELECT m.id_mov,
        m.data_hora,
-       p.nome AS produto,
+       p.nome AS material,
        l.num_lote,
        m.qtd_movimentada,
+       p.preco AS custo_unitario_estimado,
+       ROUND(m.qtd_movimentada * p.preco, 2) AS custo_estimado_movimentacao,
        CASE
            WHEN e.id_mov IS NOT NULL THEN
-               'Entrada - Fornecedor: ' || forn.razao_social ||
+               'Recebimento de ' || forn.razao_social ||
                ' (NF: ' || e.nota_fiscal || ')'
            WHEN s.id_mov IS NOT NULL THEN
-               'Saída - Motivo: ' || s.motivo_baixa
+               'Retirada - Motivo: ' || s.motivo_baixa
            ELSE 'Indefinido'
-       END AS tipo_e_origem_destino,
-       f.nome AS operador_responsavel
+       END AS operacao_e_referencia,
+       f.nome AS responsavel_pela_movimentacao,
+       f.cargo AS funcao_responsavel
 FROM movimentacao m
 INNER JOIN produto p ON m.codigo_produto = p.codigo
 INNER JOIN lote l

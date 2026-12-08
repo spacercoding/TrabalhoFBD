@@ -33,21 +33,7 @@ CREATE TABLE fornecedor (
 CREATE TABLE funcionario (
     cpf VARCHAR(11) PRIMARY KEY,
     nome VARCHAR(255) NOT NULL,
-    cargo VARCHAR(255) NOT NULL CHECK (
-        cargo IN (
-            'Gerente Geral',
-            'Subgerente de Loja',
-            'Operador de Caixa',
-            'Estoquista Chefe',
-            'Repositora de Estoque',
-            'Atendente Comercial',
-            'Açougueira Especialista',
-            'Padeiro Líder',
-            'Operadora de Caixa',
-            'Auxiliar de Limpeza',
-            'Fiscal de Prevenção e Perdas'
-        )
-    ),
+    cargo VARCHAR(255) NOT NULL,
     escala VARCHAR(255) NOT NULL,
     cpf_gerente VARCHAR(11),
     CONSTRAINT fk_funcionario_gerente FOREIGN KEY (cpf_gerente) 
@@ -98,9 +84,9 @@ CREATE TABLE movimentacao (
     data_hora TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     qtd_movimentada INT NOT NULL CHECK (qtd_movimentada > 0),
     CONSTRAINT fk_mov_funcionario FOREIGN KEY (cpf) 
-        REFERENCES funcionario(cpf) ON DELETE RESTRICT,
+        REFERENCES funcionario(cpf) ON DELETE CASCADE,
     CONSTRAINT fk_mov_lote FOREIGN KEY (num_lote, codigo_produto) 
-        REFERENCES lote(num_lote, codigo_produto) ON DELETE RESTRICT
+        REFERENCES lote(num_lote, codigo_produto) ON DELETE CASCADE
 );
 
 CREATE TABLE entrada (

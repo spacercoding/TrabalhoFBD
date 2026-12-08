@@ -46,7 +46,11 @@ def health(conn: Annotated[Connection, Depends(obter_conexao)]) -> dict[str, str
     return {"status": "ok"}
 
 
-@app.get("/consultas/estoque-valorizado-por-categoria")
+@app.get(
+    "/consultas/estoque-valorizado-por-categoria",
+    include_in_schema=False,
+)
+@app.get("/consultas/custo-de-materiais-por-categoria")
 def estoque_valorizado_por_categoria(
     conn: Annotated[Connection, Depends(obter_conexao)],
     pagina: Annotated[int, Query(gt=0)] = 1,
@@ -67,7 +71,8 @@ def historico_movimentacoes(
     return servico.historico_movimentacoes(conn, codigo, pagina)
 
 
-@app.get("/consultas/estoque-abaixo-minimo")
+@app.get("/consultas/estoque-abaixo-minimo", include_in_schema=False)
+@app.get("/consultas/materiais-para-reposicao")
 def estoque_abaixo_minimo(
     conn: Annotated[Connection, Depends(obter_conexao)],
     pagina: Annotated[int, Query(gt=0)] = 1,
@@ -98,7 +103,11 @@ def total_entregas_por_fornecedor(
     return servico.total_entregas_por_fornecedor(conn, pagina)
 
 
-@app.get("/consultas/produtos-acima-preco-medio")
+@app.get(
+    "/consultas/produtos-acima-preco-medio",
+    include_in_schema=False,
+)
+@app.get("/consultas/materiais-acima-da-media-de-custo")
 def produtos_acima_preco_medio(
     conn: Annotated[Connection, Depends(obter_conexao)],
     pagina: Annotated[int, Query(gt=0)] = 1,
@@ -118,19 +127,22 @@ def perdas_de_materiais(
     return servico.perdas_de_materiais(conn, pagina)
 
 
-@app.get("/consultas/movimentacoes-de-materiais-por-funcionario-sabado")
-def movimentacoes_de_materiais_por_funcionario_sabado(
+@app.get(
+    "/consultas/movimentacoes-de-materiais-por-funcionario-sabado",
+    include_in_schema=False,
+)
+@app.get("/consultas/retiradas-de-materiais-por-responsavel")
+def retiradas_de_materiais_por_responsavel(
     conn: Annotated[Connection, Depends(obter_conexao)],
     pagina: Annotated[int, Query(gt=0)] = 1,
 ) -> list[dict[str, object]]:
     if pagina == 1:
-        return servico.movimentacoes_de_materiais_por_funcionario_sabado(conn)
-    return servico.movimentacoes_de_materiais_por_funcionario_sabado(
-        conn, pagina
-    )
+        return servico.retiradas_de_materiais_por_responsavel(conn)
+    return servico.retiradas_de_materiais_por_responsavel(conn, pagina)
 
 
-@app.get("/consultas/painel-geral-estoque")
+@app.get("/consultas/painel-geral-estoque", include_in_schema=False)
+@app.get("/consultas/painel-de-abastecimento-de-materiais")
 def painel_geral_estoque(
     conn: Annotated[Connection, Depends(obter_conexao)],
     pagina: Annotated[int, Query(gt=0)] = 1,
@@ -140,7 +152,8 @@ def painel_geral_estoque(
     return servico.painel_geral_estoque(conn, pagina)
 
 
-@app.get("/consultas/auditoria-movimentacoes")
+@app.get("/consultas/auditoria-movimentacoes", include_in_schema=False)
+@app.get("/consultas/auditoria-de-movimentacoes-de-materiais")
 def auditoria_movimentacoes(
     conn: Annotated[Connection, Depends(obter_conexao)],
     pagina: Annotated[int, Query(gt=0)] = 1,
